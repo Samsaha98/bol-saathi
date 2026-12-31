@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone check | Bol Saathi</title>
+    <meta name="description" content="A test page that checks speech, location, Uber and WhatsApp links on an Android phone." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/risk-check/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Bol Saathi phone check</h1>
+      <p>This is a test page, not the finished app. Work from top to bottom in Chrome on your Android phone.</p>
+      <p>Your answers stay on this phone until you copy them or delete them.</p>
+      <label class="field">Phone model and Android version
+        <input id="phone" type="text" autocomplete="off" />
+      </label>
+
+      <section aria-labelledby="speech-title">
+        <h2 id="speech-title">1. Hindi speech</h2>
+        <p class="notice">Your browser does the listening and may send your voice to its maker's servers. Nothing is sent to us.</p>
+        <p>Tap each button, read the phrase aloud, then mark whether the place was right.</p>
+        <p id="speech-status" role="status"></p>
+        <ol id="phrases"></ol>
+      </section>
+
+      <section aria-labelledby="spoken-title">
+        <h2 id="spoken-title">2. Spoken Hindi</h2>
+        <p lang="hi">इंडिया गेट, नई दिल्ली। सही है?</p>
+        <button id="speak" type="button">Play this in Hindi</button>
+        <p id="speak-status" role="status"></p>
+        <div id="check-spoken"></div>
+      </section>
+
+      <section aria-labelledby="location-title">
+        <h2 id="location-title">3. Location</h2>
+        <p>Your location is used only on this phone. It is not saved or sent.</p>
+        <button id="locate" type="button">Find my location</button>
+        <p id="location-status" role="status"></p>
+        <div id="check-location"></div>
+      </section>
+
+      <section aria-labelledby="confirm-title">
+        <h2 id="confirm-title">4. Confirm the test destination</h2>
+        <p class="phrase">India Gate, New Delhi. Sahi hai?</p>
+        <button id="confirm-yes" type="button">Haan</button>
+        <button id="confirm-no" type="button" class="secondary">Nahi</button>
+        <p id="confirm-status" role="status"></p>
+      </section>
+
+      <div id="handoff" hidden>
+        <section aria-labelledby="uber-title">
+          <h2 id="uber-title">5. Open in Uber</h2>
+          <p class="notice"><strong>No ride is booked by this page.</strong> Stop at Uber's Confirm screen and come back here. Do not tap Confirm in Uber.</p>
+          <p>This app is independent and is not affiliated with, sponsored by or endorsed by Uber.</p>
+          <p id="client-id-warning" class="notice" hidden>The Uber Client ID is not set yet, so these links may behave differently.</p>
+
+          <h3>Link A: the default</h3>
+          <p>Uber's web link, with no pickup sent.</p>
+          <a id="link-a" class="button" rel="noreferrer">Open link A in Uber</a>
+          <div id="questions-a"></div>
+
+          <h3>Link A2: the backup</h3>
+          <p>The same link, asking for your current location as pickup.</p>
+          <a id="link-a2" class="button" rel="noreferrer">Open link A2 in Uber</a>
+          <div id="questions-a2"></div>
+
+          <h3>Link B: the challenger</h3>
+          <p>The link that opens the Uber app directly.</p>
+          <a id="link-b" class="button" rel="noreferrer">Open link B in Uber</a>
+          <div id="questions-b"></div>
+        </section>
+
+        <section aria-labelledby="whatsapp-title">
+          <h2 id="whatsapp-title">6. WhatsApp</h2>
+          <p>Try it once with this empty and once with a family member's number. The number is not saved or sent to us. You do not need to press Send.</p>
+          <label class="field">Family mobile number (optional)
+            <input id="family-number" type="tel" inputmode="tel" autocomplete="off" aria-describedby="number-status" />
+          </label>
+          <p id="number-status" role="status"></p>
+          <a id="link-whatsapp" class="button" rel="noreferrer">Open WhatsApp</a>
+          <div id="check-whatsappText"></div>
+          <div id="check-whatsappChat"></div>
+        </section>
+      </div>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">7. Send the results</h2>
+        <button id="copy" type="button">Copy my results</button>
+        <p id="results-status" role="status"></p>
+        <label id="report-field" class="field" hidden>Your results
+          <textarea id="report" readonly></textarea>
+        </label>
+        <button id="clear" type="button" class="secondary">Delete my answers</button>
+      </section>
+    </main>
+  </body>
+</html>
