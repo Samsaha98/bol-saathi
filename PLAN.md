@@ -1,6 +1,8 @@
 # Plan
 
-**Status: waiting for the owner's approval. No app code has been written.**
+**Status: approved 31 December 2026. Phase 0 page is built and deployed; phone results are pending.**
+
+The CI, preview deploy and rollback pipelines were started in phase 0. Pull request previews, the production pipeline and the load test follow in their phases.
 
 Each phase ends with real test output, a preview link, at most 6 phone test steps, and an honest list of gaps. The next phase starts only after approval.
 
@@ -49,6 +51,7 @@ Never paste a secret into chat.
 
 ## Open items
 
+- Phase 1 must redirect HTTP to HTTPS. The phase 0 preview answers on both.
 - To confirm before phase 3: whether Upstash offers Mumbai on the free plan, and how it counts commands inside a Lua script.
 - The uptime alert service needs the owner's approval before phase 6.
 - Uber's terms restrict using its name without written permission. A lawyer should review the "Uber kholo" button before launch.
